@@ -1,20 +1,14 @@
 import { NextResponse } from 'next/server';
+import { supabase } from '@/lib/db/client';
 
 export async function GET(): Promise<NextResponse> {
   try {
-    // During build time, just return OK without DB check
-    if (process.env.NODE_ENV === 'development' || !process.env.DATABASE_URL) {
-      return NextResponse.json({
-        status: 'ok',
-        timestamp: new Date().toISOString(),
-        db: 'skipped',
-      });
+    // Test Supabase connection
+    const { error } = await supabase.from('users').select('id', { count: 'exact', head: true });
+
+    if (error) {
+      throw new Error(error.message);
     }
-
-    const { db } = await import('@/lib/db/client');
-
-    // Test database connection
-    await db.$queryRaw`SELECT 1`;
 
     return NextResponse.json({
       status: 'ok',

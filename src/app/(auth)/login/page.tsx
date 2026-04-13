@@ -4,16 +4,18 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { useAuth } from '@/lib/firebase/auth-context';
+import { useEnhancedAuth } from '@/lib/auth/auth-context-enhanced';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { Eye, EyeOff } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
-  const { signIn, signInWithGoogle } = useAuth();
+  const { firebaseUser, signIn, signInWithGoogle, error: authError } = useEnhancedAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -22,7 +24,19 @@ export default function LoginPage() {
 
     try {
       await signIn(email, password);
-      router.push('/dashboard');
+      // Check if user has workspaces
+      const token = await firebaseUser?.getIdToken();
+      if (token) {
+        const response = await fetch('/api/workspaces', {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (response.ok) {
+          const workspaces = await response.json();
+          router.push(workspaces.length > 0 ? '/dashboard' : '/create-workspace');
+        } else {
+          router.push('/create-workspace');
+        }
+      }
     } catch (err: any) {
       setError(err.message || 'Failed to sign in');
     } finally {
@@ -34,7 +48,21 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await signInWithGoogle();
-      router.push('/dashboard');
+      // Check workspaces after Google sign in
+      setTimeout(async () => {
+        const token = await firebaseUser?.getIdToken();
+        if (token) {
+          const response = await fetch('/api/workspaces', {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          if (response.ok) {
+            const workspaces = await response.json();
+            router.push(workspaces.length > 0 ? '/dashboard' : '/create-workspace');
+          } else {
+            router.push('/create-workspace');
+          }
+        }
+      }, 1000);
     } catch (err: any) {
       setError(err.message || 'Failed to sign in with Google');
       setLoading(false);
@@ -54,9 +82,9 @@ export default function LoginPage() {
           <p className="text-muted-foreground">Sign in to Kateb</p>
         </div>
 
-        {error && (
+        {(error || authError) && (
           <div className="mb-4 p-4 bg-destructive/10 border border-destructive/20 rounded-xl text-destructive text-sm font-medium">
-            {error}
+            {error || authError}
           </div>
         )}
 
@@ -74,15 +102,32 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-2">Password</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 border border-border rounded-xl bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all placeholder:text-muted-foreground"
-              placeholder="Enter your password"
-              required
-            />
+            <div className="flex items-center justify-between mb-2">
+              <label className="block text-sm font-medium">Password</label>
+              <Link
+                href="/forgot-password"
+                className="text-xs text-primary hover:underline"
+              >
+                Forgot password?
+              </Link>
+            </div>
+            <div className="relative">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full px-4 py-3 border border-border rounded-xl bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all placeholder:text-muted-foreground"
+                placeholder="Enter your password"
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+              </button>
+            </div>
           </div>
 
           <Button

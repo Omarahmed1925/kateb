@@ -3,7 +3,7 @@
 import React from 'react';
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query';
 import { ThemeProvider } from '@/components/theme-provider';
-import { AuthProvider } from '@/lib/firebase/auth-context';
+import { EnhancedAuthProvider } from '@/lib/auth/auth-context-enhanced';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -16,10 +16,10 @@ const queryClient = new QueryClient({
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <AuthProvider>
+    <EnhancedAuthProvider>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>{children}</ThemeProvider>
       </QueryClientProvider>
-    </AuthProvider>
+    </EnhancedAuthProvider>
   );
 }

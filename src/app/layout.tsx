@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { Amiri, Noto_Naskh_Arabic } from 'next/font/google';
 import { Providers } from '@/components/providers';
 import './globals.css';
 
@@ -13,8 +14,22 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
+const amiri = Amiri({
+  variable: '--font-amiri',
+  weight: ['400', '700'],
+  subsets: ['arabic'],
+  display: 'swap',
+});
+
+const notoNaskhArabic = Noto_Naskh_Arabic({
+  variable: '--font-noto-naskh',
+  weight: ['400', '500', '600', '700'],
+  subsets: ['arabic'],
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
-  title: 'Kateb - Arabic AI Writing SaaS',
+  title: 'كاتب - Kateb - Arabic AI Writing SaaS',
   description:
     'Generate marketing copy in Egyptian, Gulf, Levantine, and Modern Standard Arabic with AI',
   icons: {
@@ -29,9 +44,10 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="ar"
+      dir="rtl"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full`}
+      className={`${geistSans.variable} ${geistMono.variable} ${amiri.variable} ${notoNaskhArabic.variable} h-full`}
     >
       <head>
         {/* Inline script to prevent flash of wrong theme */}

@@ -32,84 +32,84 @@
 
 /* ===== LIGHT THEME VARIABLES ===== */
 :root {
-  --background: 0 0% 98%;
-  --foreground: 222 47% 11%;
+  --background: 210 40% 98%;
+  --foreground: 210 20% 12%;
 
   --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
+  --card-foreground: 210 20% 12%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
+  --popover-foreground: 210 20% 12%;
 
-  --muted: 220 14% 96%;
-  --muted-foreground: 220 9% 46%;
+  --muted: 40 100% 96%;
+  --muted-foreground: 210 15% 45%;
 
-  --accent: 250 90% 62%;
-  --accent-foreground: 0 0% 100%;
+  --accent: 40 100% 50%;
+  --accent-foreground: 210 20% 12%;
 
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 220 13% 91%;
-  --input: 220 13% 91%;
-  --ring: 250 90% 62%;
+  --border: 40 50% 90%;
+  --input: 40 50% 90%;
+  --ring: 40 100% 50%;
 
   --radius: 0.75rem;
 
-  --primary: 250 90% 62%;
-  --primary-foreground: 0 0% 100%;
+  --primary: 210 100% 15%;
+  --primary-foreground: 40 100% 96%;
 
-  --secondary: 220 14% 96%;
-  --secondary-foreground: 222 47% 11%;
+  --secondary: 40 100% 96%;
+  --secondary-foreground: 210 20% 12%;
 
   /* Gradient tokens */
-  --gradient-start: #6366f1;
-  --gradient-mid: #8b5cf6;
-  --gradient-end: #a78bfa;
+  --gradient-start: #0F172A;
+  --gradient-mid: #D4AF37;
+  --gradient-end: #EADBC8;
 
   /* Surface tokens */
-  --surface-elevated: rgba(255, 255, 255, 0.8);
-  --surface-glass: rgba(255, 255, 255, 0.6);
-  --surface-overlay: rgba(0, 0, 0, 0.03);
+  --surface-elevated: rgba(245, 233, 218, 0.8);
+  --surface-glass: rgba(245, 233, 218, 0.6);
+  --surface-overlay: rgba(15, 23, 42, 0.03);
 }
 
 /* ===== DARK THEME VARIABLES ===== */
 .dark {
-  --background: 224 25% 8%;
-  --foreground: 210 40% 96%;
+  --background: 210 100% 8%;
+  --foreground: 210 40% 98%;
 
-  --card: 224 25% 11%;
-  --card-foreground: 210 40% 96%;
+  --card: 210 100% 12%;
+  --card-foreground: 210 40% 98%;
 
-  --popover: 224 25% 11%;
-  --popover-foreground: 210 40% 96%;
+  --popover: 210 100% 12%;
+  --popover-foreground: 210 40% 98%;
 
-  --muted: 224 20% 15%;
-  --muted-foreground: 218 11% 60%;
+  --muted: 210 50% 18%;
+  --muted-foreground: 210 20% 65%;
 
-  --accent: 250 90% 68%;
-  --accent-foreground: 0 0% 100%;
+  --accent: 40 100% 60%;
+  --accent-foreground: 210 100% 8%;
 
   --destructive: 0 63% 51%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 224 15% 18%;
-  --input: 224 15% 18%;
-  --ring: 250 90% 68%;
+  --border: 210 50% 20%;
+  --input: 210 50% 20%;
+  --ring: 40 100% 60%;
 
-  --primary: 250 90% 68%;
-  --primary-foreground: 0 0% 100%;
+  --primary: 210 100% 15%;
+  --primary-foreground: 40 100% 96%;
 
-  --secondary: 224 20% 15%;
-  --secondary-foreground: 210 40% 96%;
+  --secondary: 210 50% 18%;
+  --secondary-foreground: 210 40% 98%;
 
-  --gradient-start: #818cf8;
-  --gradient-mid: #a78bfa;
-  --gradient-end: #c4b5fd;
+  --gradient-start: #0F172A;
+  --gradient-mid: #D4AF37;
+  --gradient-end: #EADBC8;
 
-  --surface-elevated: rgba(30, 32, 48, 0.9);
-  --surface-glass: rgba(30, 32, 48, 0.6);
-  --surface-overlay: rgba(255, 255, 255, 0.03);
+  --surface-elevated: rgba(15, 23, 42, 0.9);
+  --surface-glass: rgba(15, 23, 42, 0.6);
+  --surface-overlay: rgba(245, 233, 218, 0.03);
 }
 
 /* ===== BASE STYLES ===== */
@@ -138,6 +138,14 @@ body {
   text-align: left;
 }
 
+html[dir="rtl"] {
+  direction: rtl;
+}
+
+html[dir="rtl"] body {
+  direction: rtl;
+}
+
 /* ===== GRADIENTS ===== */
 .gradient-primary {
   background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 50%, var(--gradient-end) 100%);
@@ -156,16 +164,16 @@ body {
 
 .gradient-mesh {
   background:
-    radial-gradient(at 20% 80%, hsla(250, 90%, 62%, 0.12) 0px, transparent 50%),
-    radial-gradient(at 80% 20%, hsla(280, 80%, 60%, 0.12) 0px, transparent 50%),
-    radial-gradient(at 50% 50%, hsla(220, 80%, 60%, 0.06) 0px, transparent 50%);
+    radial-gradient(at 20% 80%, hsla(40, 100%, 50%, 0.12) 0px, transparent 50%),
+    radial-gradient(at 80% 20%, hsla(210, 100%, 15%, 0.12) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, hsla(40, 80%, 60%, 0.06) 0px, transparent 50%);
 }
 
 .dark .gradient-mesh {
   background:
-    radial-gradient(at 20% 80%, hsla(250, 90%, 62%, 0.08) 0px, transparent 50%),
-    radial-gradient(at 80% 20%, hsla(280, 80%, 60%, 0.08) 0px, transparent 50%),
-    radial-gradient(at 50% 50%, hsla(220, 80%, 60%, 0.04) 0px, transparent 50%);
+    radial-gradient(at 20% 80%, hsla(40, 100%, 50%, 0.08) 0px, transparent 50%),
+    radial-gradient(at 80% 20%, hsla(210, 100%, 15%, 0.08) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, hsla(40, 80%, 60%, 0.04) 0px, transparent 50%);
 }
 
 /* ===== CUSTOM SCROLLBAR ===== */
@@ -316,8 +324,8 @@ body {
 
 .theme-toggle-btn:hover {
   background: hsl(var(--muted-foreground) / 0.15);
-  border-color: hsl(var(--primary) / 0.3);
-  color: hsl(var(--primary));
+  border-color: hsl(var(--accent) / 0.3);
+  color: hsl(var(--accent));
 }
 
 .theme-toggle-icon {
@@ -343,13 +351,13 @@ body {
 }
 
 .btn-modern-primary {
-  background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 100%);
-  color: white;
-  box-shadow: 0 4px 14px hsla(250, 90%, 62%, 0.35);
+  background: linear-gradient(135deg, #0F172A 0%, #D4AF37 100%);
+  color: #F5E9DA;
+  box-shadow: 0 4px 14px hsla(40, 100%, 50%, 0.35);
 }
 
 .btn-modern-primary:hover {
-  box-shadow: 0 6px 20px hsla(250, 90%, 62%, 0.5);
+  box-shadow: 0 6px 20px hsla(40, 100%, 50%, 0.5);
   transform: translateY(-1px);
 }
 
@@ -360,9 +368,9 @@ body {
 }
 
 .btn-modern-outline:hover {
-  border-color: hsl(var(--primary) / 0.5);
-  background: hsl(var(--primary) / 0.05);
-  color: hsl(var(--primary));
+  border-color: hsl(var(--accent) / 0.5);
+  background: hsl(var(--accent) / 0.05);
+  color: hsl(var(--accent));
 }
 
 /* ===== HERO SECTION ===== */
@@ -378,12 +386,12 @@ body {
   right: -20%;
   width: 70%;
   height: 120%;
-  background: radial-gradient(ellipse, hsla(250, 90%, 62%, 0.07) 0%, transparent 70%);
+  background: radial-gradient(ellipse, hsla(40, 100%, 50%, 0.07) 0%, transparent 70%);
   pointer-events: none;
 }
 
 .dark .hero-gradient::before {
-  background: radial-gradient(ellipse, hsla(250, 90%, 62%, 0.05) 0%, transparent 70%);
+  background: radial-gradient(ellipse, hsla(40, 100%, 50%, 0.05) 0%, transparent 70%);
 }
 
 /* ===== ARABIC LETTER DISPLAY (static, no hover) ===== */
